@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nice Calculator</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #dcdcdc;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .calculator {
+            background: #3a3a3a;
+            padding: 20px;
+            border-radius: 20px;
+            width: 300px;
+            box-shadow: 0px 0px 20px rgba(0,0,0,0.4);
+        }
+
+        .display {
+            width: 100%;
+            height: 70px;
+            font-size: 32px;
+            text-align: right;
+            padding: 10px;
+            border-radius: 10px;
+            border: none;
+            outline: none;
+            background: #2b2b2b;
+            color: #ffffff;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        /* Light Blue for Number Buttons */
+        button {
+            padding: 20px;
+            font-size: 20px;
+            border: none;
+            border-radius: 12px;
+            background: #73c2fb;
+            color: black;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #9ad6ff;
+        }
+
+        /* Orange Operators */
+        .operator {
+            background: #ff8c42;
+            color: white;
+        }
+
+        .operator:hover {
+            background: #ffa65f;
+        }
+
+        /* Orange Equal Button */
+        .equal {
+            background: #ff8c42;
+            color: white;
+            grid-column: span 2;
+        }
+
+        .equal:hover {
+            background: #ffa65f;
+        }
+
+        /* Gray: Clear & Delete */
+        .clear {
+            background: #5c5c5c;
+            color: white;
+        }
+
+        .clear:hover {
+            background: #7a7a7a;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="calculator">
+        <input type="text" id="display" class="display" disabled>
+
+        <div class="buttons">
+            <button class="clear" onclick="clearDisplay()">C</button>
+            <button class="clear" onclick="deleteLast()">DEL</button>
+            <button class="operator" onclick="appendValue('/')">÷</button>
+            <button class="operator" onclick="appendValue('*')">×</button>
+
+            <button onclick="appendValue('7')">7</button>
+            <button onclick="appendValue('8')">8</button>
+            <button onclick="appendValue('9')">9</button>
+            <button class="operator" onclick="appendValue('-')">−</button>
+
+            <button onclick="appendValue('4')">4</button>
+            <button onclick="appendValue('5')">5</button>
+            <button onclick="appendValue('6')">6</button>
+            <button class="operator" onclick="appendValue('+')">+</button>
+
+            <button onclick="appendValue('1')">1</button>
+            <button onclick="appendValue('2')">2</button>
+            <button onclick="appendValue('3')">3</button>
+
+            <button onclick="appendValue('0')">0</button>
+            <button onclick="appendValue('.')">.</button>
+
+            <button class="equal" onclick="calculate()">=</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
